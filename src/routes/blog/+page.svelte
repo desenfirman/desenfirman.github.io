@@ -1,0 +1,19 @@
+<script>
+	import ContentLayout from '#lib/components/ContentLayout.svelte';
+	import PostListItem from '#lib/components/PostListItem.svelte';
+	import HLine from '#lib/components/HLine.svelte';
+
+	let { data } = $props();
+</script>
+
+<svelte:head>
+	<title>Blog</title>
+	<meta name="description" content="All blog posts by Dese Narfa Firmansyah." />
+</svelte:head>
+
+<ContentLayout breadcrumbItems={[{ link: '/blog', name: 'Blog' }]}>
+	{#each data.posts as post (post.slug)}
+		<PostListItem {post} />
+	{/each}
+	<HLine />
+</ContentLayout>
