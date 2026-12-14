@@ -8,11 +8,13 @@
 	 *  Replaces the old Algolia setup, which was overkill for a handful of posts. */
 	let query = $state('');
 
-	const fuse = new Fuse(data.posts, {
-		keys: ['title', 'excerpt', 'tags'],
-		threshold: 0.4,
-		ignoreLocation: true
-	});
+	const fuse = $derived(
+		new Fuse(data.posts, {
+			keys: ['title', 'excerpt', 'tags'],
+			threshold: 0.4,
+			ignoreLocation: true
+		})
+	);
 
 	const results = $derived(query.trim() ? fuse.search(query.trim()).map((r) => r.item) : data.posts);
 </script>

@@ -46,6 +46,7 @@
 		};
 
 		const resize = () => {
+			if (!canvas || !wrapper) return;
 			width = wrapper.offsetWidth;
 			height = wrapper.offsetHeight;
 			dpr = Math.min(window.devicePixelRatio || 1, 2);

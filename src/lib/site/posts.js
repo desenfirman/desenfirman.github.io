@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import {
   excerptFrom,
   kebabCase,
@@ -10,9 +8,10 @@ import {
 /**
  * Build-time blog post registry.
  *
- * During prerendering (and dev) this reads the markdown files straight from
- * disk; in the client bundle it falls back to Vite's raw glob import so the
- * metadata needed by list/search/tag pages is available after hydration.
+ * Post sources are loaded with Vite's raw glob import, which works everywhere
+ * this module runs (prerender, dev SSR, dev client bundle) — no `node:fs`
+ * here, so the client bundle stays browser-safe. The `content` field is only
+ * consumed by server loads (`+page.server.js`).
  *
  * NOTE: frontmatter is parsed with a tiny YAML-subset parser on purpose —
  * this module is also shipped to the client (list/search/tag pages), and a
@@ -20,26 +19,17 @@ import {
  * frontmatter to scalar fields and simple `- item` lists.
  */
 
-const BLOG_DIR = path.resolve('src/content/blog');
+const rawModules = import.meta.glob('/src/content/blog/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 
 /** @type {string[]} filenames of the markdown posts */
-let filenames;
-/** @type {string[]} raw markdown bodies, aligned with filenames */
-let raws;
+const filenames = Object.keys(rawModules).map((key) => key.split('/').pop());
 
-try {
-  filenames = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'));
-  raws = filenames.map((f) => fs.readFileSync(path.join(BLOG_DIR, f), 'utf8'));
-} catch {
-  const rawModules = import.meta.glob('/src/content/blog/*.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  });
-  const entries = Object.entries(rawModules);
-  filenames = entries.map(([p]) => path.basename(p));
-  raws = entries.map(([, raw]) => /** @type {string} */ (raw));
-}
+/** @type {string[]} raw markdown bodies, aligned with filenames */
+const raws = Object.values(rawModules).map((raw) => /** @type {string} */ (raw));
 
 /**
  * Minimal frontmatter parser: `key: value` scalars and `key:` + `- item`
