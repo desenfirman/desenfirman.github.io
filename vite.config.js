@@ -28,4 +28,10 @@ const config = {
 
 export default defineConfig({
   plugins: [sveltekit(config)],
+
+  // Dev server only: allow access through ngrok (or any tunnel/LAN host).
+  // The static build served by GitHub Pages is not affected by this.
+  server: {
+    allowedHosts: true,
+  },
 });
