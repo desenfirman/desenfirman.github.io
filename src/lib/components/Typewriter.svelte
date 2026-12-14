@@ -1,5 +1,5 @@
 <script>
-	import { onDestroy } from 'svelte';
+	import { onDestroy, onMount } from 'svelte';
 
 	/**
 	 * Faithful port of the old React `Typewriter` class component.
@@ -101,15 +101,14 @@
 		}
 	}
 
-	$effect(() => {
+	// Plain onMount: run() reads reactive state (content/segments), so an
+	// $effect would track them and re-run (cancelling itself) on every
+	// typed character. onMount fires once per component lifetime.
+	onMount(() => {
 		run();
 		return () => {
 			cancelled = true;
 		};
-	});
-
-	onDestroy(() => {
-		cancelled = true;
 	});
 </script>
 
