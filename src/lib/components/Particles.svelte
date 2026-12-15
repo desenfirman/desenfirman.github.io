@@ -14,8 +14,6 @@
 
 	/** @type {HTMLCanvasElement} */
 	let canvas;
-	/** @type {HTMLElement} */
-	let wrapper;
 
 	function hexToRgb(hex) {
 		const value = hex.replace('#', '');
@@ -46,9 +44,9 @@
 		};
 
 		const resize = () => {
-			if (!canvas || !wrapper) return;
-			width = wrapper.offsetWidth;
-			height = wrapper.offsetHeight;
+			if (!canvas) return;
+			width = canvas.offsetWidth;
+			height = canvas.offsetHeight;
 			dpr = Math.min(window.devicePixelRatio || 1, 2);
 			canvas.width = width * dpr;
 			canvas.height = height * dpr;
@@ -99,8 +97,12 @@
 		};
 
 		resize();
+		// ResizeObserver must observe an element: the canvas itself carries the
+		// 100% sizing, so it is a valid resize source (and `wrapper` from the
+		// old implementation was never bound, which threw inside the mount
+		// effect and could abort the whole effect flush).
 		const observer = new ResizeObserver(resize);
-		observer.observe(wrapper);
+		observer.observe(canvas);
 		rafId = requestAnimationFrame(step);
 
 		return () => {

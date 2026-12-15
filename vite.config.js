@@ -29,9 +29,13 @@ const config = {
 export default defineConfig({
   plugins: [sveltekit(config)],
 
-  // Dev server only: allow access through ngrok (or any tunnel/LAN host).
-  // The static build served by GitHub Pages is not affected by this.
+  // Dev server only: allow access through ngrok (or any tunnel/LAN host),
+  // and don't watch the static build output (running `npm run build` while
+  // `vite dev` is up used to reload/error mid-build).
   server: {
     allowedHosts: true,
+    watch: {
+      ignored: ['build/**'],
+    },
   },
 });
