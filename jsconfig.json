@@ -1,0 +1,8 @@
+// @ts-check
+// https://svelte.dev/docs/kit/configuration#typescript
+/** @type {import('@sveltejs/kit').Config['typescript']} */
+const config = {
+	extends: './.svelte-kit/tsconfig.json'
+};
+
+export default config;
