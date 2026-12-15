@@ -66,7 +66,7 @@
 			<div class="col-lg-7 col-md-7 pt-3">
 				<div class="container-fluid">
 					<h1 class="typewriter h1-typewriter">
-						<Typewriter segments={heading} />
+						<Typewriter segments={heading} timeBeforeSwitch={600} />
 					</h1>
 					<h3 class="typewriter h3-typewriter">
 						<Typewriter segments={summary} repeat />
@@ -76,7 +76,7 @@
 			<div class="col-lg-5 pt-3">
 				<div class="container-fluid">
 					<pre class="typewriter pre-typewriter">
-						<Typewriter segments={codeSegments} shouldReplace typeSpeed={1} typeSpeedVariance={10} />
+						<Typewriter segments={codeSegments} shouldReplace typeSpeed={1} typeSpeedVariance={10} timeBeforeSwitch={300} charsPerTick={12} />
 					</pre>
 				</div>
 			</div>

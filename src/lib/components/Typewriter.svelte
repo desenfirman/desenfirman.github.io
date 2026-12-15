@@ -1,5 +1,5 @@
 <script>
-	import { onDestroy, onMount } from 'svelte';
+	import { onMount } from 'svelte';
 
 	/**
 	 * Faithful port of the old React `Typewriter` class component.
@@ -19,7 +19,8 @@
 	 *   deleteSpeed?: number,
 	 *   shouldReplace?: boolean,
 	 *   repeat?: boolean,
-	 *   timeBeforeSwitch?: number
+	 *   timeBeforeSwitch?: number,
+	 *   charsPerTick?: number
 	 * }}
 	 */
 	let {
@@ -29,7 +30,8 @@
 		deleteSpeed = 20,
 		shouldReplace = false,
 		repeat = false,
-		timeBeforeSwitch = 2000
+		timeBeforeSwitch = 2000,
+		charsPerTick = 1
 	} = $props();
 
 	let content = $state('');
@@ -58,7 +60,7 @@
 		while (content.length < text.length) {
 			await tick(typeSpeed + typeSpeedVariance * Math.random());
 			if (cancelled) return;
-			content = text.slice(0, content.length + 1);
+			content = text.slice(0, Math.min(text.length, content.length + charsPerTick));
 		}
 	}
 
@@ -71,7 +73,7 @@
 			while (content.length !== 0) {
 				await tick(deleteSpeed);
 				if (cancelled) return;
-				content = content.slice(0, -1);
+				content = content.slice(0, Math.max(0, content.length - Math.max(1, Math.ceil(charsPerTick / 2))));
 			}
 		}
 	}
