@@ -403,8 +403,11 @@ pre.shiki {
 /* ---------- Heading autolinks ---------- */
 
 .heading-anchor {
-	padding-left: 1rem;
-	padding-right: 1rem;
+	// sits in the left margin, outside the text flow — the heading text
+	// never shifts when the '#' appears
+	position: absolute;
+	right: 100%;
+	padding-right: 0.5rem;
 	color: #a0aec0;
 	text-decoration: none;
 	visibility: hidden;
@@ -414,6 +417,7 @@ pre.shiki {
 // never slide under the sticky top bar when jumping to an anchor)
 @each $tag in h1, h2, h3, h4, h5, h6 {
 	#{$tag} {
+		position: relative;
 		scroll-margin-top: 5rem;
 
 		&:hover .heading-anchor,
