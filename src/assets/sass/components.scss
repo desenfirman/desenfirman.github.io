@@ -128,6 +128,12 @@
 	#header {
 		width: 100% !important;
 		height: 4.5ex;
+		// In flow (sticky) instead of fixed, so the page content is never
+		// hidden behind the bar and it grows with the open menu.
+		position: sticky;
+		top: 0;
+		left: auto;
+		overflow: visible;
 		@include vendor('transition', 'height 0.5s');
 	}
 
@@ -159,7 +165,9 @@
 
 	.header-visible {
 		#header {
-			height: 7ex;
+			// let the open menu grow naturally — icon-over-label tiles wrap
+			// instead of being clipped by a fixed height
+			height: auto;
 
 			span {
 				position: relative;

@@ -1,5 +1,4 @@
 <script>
-	import Sidebar from './Sidebar.svelte';
 	import Breadcrumb from './Breadcrumb.svelte';
 	import PageFooter from './PageFooter.svelte';
 
@@ -7,7 +6,8 @@
 	let { breadcrumbItems = [], children } = $props();
 </script>
 
-<Sidebar />
+<!-- The sidebar lives in the root layout; rendering it here too would
+     duplicate it (visible on mobile since the header is sticky there). -->
 
 <div class="container">
 	<div class="row">
