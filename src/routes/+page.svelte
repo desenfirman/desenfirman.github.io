@@ -41,11 +41,13 @@
 		'   def getInformation(self): \n' +
 		'      return self.__result \n\n';
 
-	// Terminal-style intro: the source file is typed, saved with :qs, then
-	// the interactive session runs and the contact info appears as output.
+	// Terminal-style intro: the source file is typed and saved, the editor
+	// closes (panel clears), then the interactive session runs and the
+	// contact info appears as output.
 	const terminalSteps = [
 		{ kind: 'code', text: pythonSource, charsPerTick: 4 },
-		{ kind: 'out', text: ':qs\nSaved as my_information.py !\n\n' },
+		{ kind: 'out', text: ':qs\nSaved as my_information.py !\n' },
+		{ kind: 'clear' },
 		{ kind: 'cmd', prompt: '$ ', text: 'ipython' },
 		{
 			kind: 'out',

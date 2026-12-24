@@ -10,6 +10,7 @@
 	 *  - `cmd`: the prompt appears instantly, the command is typed one
 	 *    character per frame with human-ish jitter
 	 *  - `out`: program output, appears in one go after a short pause
+	 *  - `clear`: wipes the panel (e.g. editor closed, terminal starts fresh)
 	 *  - `html`: final output rendered as trusted HTML (the contact block)
 	 *
 	 * @type {{
@@ -17,6 +18,7 @@
 	 *     | { kind: 'code', text: string, charsPerTick?: number }
 	 *     | { kind: 'cmd', prompt: string, text: string, charsPerTick?: number }
 	 *     | { kind: 'out', text: string }
+	 *     | { kind: 'clear' }
 	 *     | { kind: 'html', html: string }
 	 *   )[],
 	 *   typeSpeed?: number,
@@ -69,6 +71,14 @@
 				currentPrompt = '';
 				current = '';
 				await timer(120);
+			} else if (step.kind === 'clear') {
+				await timer(pause);
+				if (cancelled) return;
+				// editor closed — wipe everything, the terminal starts fresh
+				done = [];
+				currentPrompt = '';
+				current = '';
+				await timer(200);
 			} else {
 				await timer(pause);
 				if (cancelled) return;
