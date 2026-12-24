@@ -17,6 +17,8 @@ Awal saya menggunakan _tiling window manager_ dimulai saat laptop saya yang utam
 
 ```
 
+![Meet the Oldie Goldie! Acer 4739.](https://i.imgur.com/qfTgGY7.jpg)
+
 Laptop cadangan saya sudah ter-_install_ Ubuntu 20.04 (Focal Fossa). Secara _default_ *Desktop Environment-*nya (DE) adalah GNOME. _FYI_, saya sangat suka dengan GNOME dari dulu karena tampilannya cukup bagus dan opsi kustomisasinya (mulai dari tema, _icon_, _font_ dan _cursor_) sangat beragam. Namun, karena GNOME ini DE yang cukup berat, terpaksa saya memangkas beberapa elemen-elemen GNOME yang sebenarnya tidak cukup penting dalam proses _development_. Percobaan pertama, yaitu memangkas semua kustomisasi yang ada di GNOME dan kembali ke setelah _default_. Hasilnya, ternyata tidak memberikan perubahan. Percobaan kedua, yaitu memangkas animasi serta memangkas background proses GNOME yang tidak dibutuhkan. Hasilnya, ternyata tetap sama juga ☹️.
 
 Kemudian, saya teringat pada salah satu subreddit yang bernama [r/unixporn](https://www.reddit.com/r/unixporn/) (definitely **isn't** real porn 😉), dimana orang-orang disana suka memposting tampilan dari _desktop_ Linux milik mereka yang dikustomisasi sedemikian rupa hingga menjadi desktop sangat menarik untuk dilihat. Mayoritas orang disana menggunakan w*indow manager* yang jenisnya _tiling window manager_ (eg: i3, awesomeWM, bspwm, dll). Kata beberapa orang disana karena selain sangat ringan, _tiling window manager_ ini juga memudahkan dalam berganti-ganti window disaat proses _development_ berlangsung (proses *switching window-*nya dilakukan menggunakan kombinasi _keyboard_). Selain itu, _tiling window manager_ ini memberikan tampilan desktop yang cukup rapi karena tidak ada konsep jendela program yang saling timpang tindih satu sama lain. Akhirnya, timbul keingingan untuk berpindah menggunakan _tiling window manager_.
@@ -25,7 +27,7 @@ Kemudian, saya teringat pada salah satu subreddit yang bernama [r/unixporn](http
 
 Pilihan akhirnya jatuh ke _tiling window manager_ i3. Pengalaman pertama dalam menggunakan i3 tentunya cukup untuk membuat kepala pusing, mengingat tidak ada tombol _close_, _minimize_ dan _maximize_ layaknya desktop pada umumnya. Setelah saya baca dokumentasi, ternyata memang semua operasi yang berkaitan dengan window dilakukan menggunakan keyboard dan ini harus dikonfigurasi dulu _keybinding_-nya tepatnya di _file_ `~/.config/i3/config`. Karena cukup ribet, akhirnya saya menggunakan beberapa setelan keybinding i3 milik orang lain untuk setup awal (yang bisa disebut juga nyomot `dotfiles` orang lain, hehe).
 
-![Dimana ada seseorang yang membagikan .dotfiles-nya, disitu ada kesempatan untuk nyomot wkwk.](https://i.imgur.com/QLhiURT.png)
+![Dimana ada seseorang yang membagikan .dotfiles-nya, disitu ada kesempatan untuk nyomot wkwk.](https://i.imgur.com/n32KxRV.png)
 
 ## Operasi dasar
 
@@ -244,6 +246,6 @@ Saya menggunakan sistem manajemen waktu Getting Things Done (GTD) dan salah satu
 bindsym $mod+q exec --no-startup-id "~/.config/i3/scripts/notion_companion_launch.sh"
 ```
 
-![FYI, saya orang yang agak pelupa untuk mengingat banyak hal. Utilitas ini jujur sangat membantu untuk mengingat hal yang akan dikerjakan, mulai dari inspirasi yang tiba-tiba nongol gak tahu dari mana hingga hal-hal penting yang harus dikerjakan](https://i.imgur.com/QNxW58M.png)
+![FYI, saya orang yang agak pelupa untuk mengingat banyak hal. Utilitas ini jujur sangat membantu untuk mengingat hal yang akan dikerjakan, mulai dari inspirasi yang tiba-tiba nongol gak tahu dari mana hingga hal-hal penting yang harus dikerjakan](https://i.imgur.com/hlGr5GW.png)
 
 > PS: Untuk bahasan mengenai _desktop compositor_ `picom` (yang sebenarnya adalah turunan dari `compton`), launcher `rofi`, utilitas `polybar` maupun _note management_ Notion mungkin akan saya bahas di _post_ yang berbeda. _Stay Tune_ 😉

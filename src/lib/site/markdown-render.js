@@ -47,7 +47,9 @@ async function getProcessor() {
           })
           // code blocks: shiki, light theme to match the Prologue template
           .use(rehypeShiki, { theme: 'github-light' })
-          .use(rehypeStringify)
+          // raw html nodes (the toc nav, readme badges) must be emitted
+          // literally, not escaped as text
+          .use(rehypeStringify, { allowDangerousHtml: true })
       );
     })();
   }

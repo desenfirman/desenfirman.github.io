@@ -28,27 +28,47 @@
 </svelte:head>
 
 {#if page.status === 404}
-	<div class="container" style="margin-top: 8vw; margin-bottom: 6vw">
-		<div class="row">
-			<div class="col-md-4 offset-md-2 col-lg-4 offset-lg-2" style="margin-bottom: 6vw">
-				<h1 style="margin-top: 3vw">four. zero. four.</h1>
-				<p>Sorry, we can’t find that page that you’re looking for. You can try again by going back to the homepage.</p>
-				<a href="/" class="btn btn-info">Back to Homepage</a>
-			</div>
-
-			{#if memeUrl}
-				<div class="col-md-3 offset-md-1 col-lg-3 offset-lg-1">
-					<p>But, don't be sad. Here a random meme for you ;)</p>
-					<img src={memeUrl} alt="A random meme" class="img-fluid" style="max-height: 18rem" />
+	<div class="error-page">
+		<div class="container" style="margin-top: 8vw; margin-bottom: 6vw">
+			<div class="row">
+				<div class="col-md-4 offset-md-2 col-lg-4 offset-lg-2" style="margin-bottom: 6vw">
+					<h1 style="margin-top: 3vw">four. zero. four.</h1>
+					<p>Sorry, we can’t find that page that you’re looking for. You can try again by going back to the homepage.</p>
+					<a href="/" class="btn btn-info">Back to Homepage</a>
 				</div>
-			{/if}
+
+				{#if memeUrl}
+					<div class="col-md-3 offset-md-1 col-lg-3 offset-lg-1">
+						<p>But, don't be sad. Here a random meme for you ;)</p>
+						<img src={memeUrl} alt="A random meme" class="img-fluid" style="max-height: 18rem" />
+					</div>
+				{/if}
+			</div>
+		</div>
+		<div class="footer-slot">
+			<PageFooter />
 		</div>
 	</div>
-	<PageFooter />
 {:else}
-	<div class="container" style="margin-top: 10vw">
-		<h1>{page.status}</h1>
-		<p>{page.error?.message}</p>
-		<a href="/" class="btn btn-info">Back to Homepage</a>
+	<div class="error-page">
+		<div class="container" style="margin-top: 10vw">
+			<h1>{page.status}</h1>
+			<p>{page.error?.message}</p>
+			<a href="/" class="btn btn-info">Back to Homepage</a>
+		</div>
+		<div class="footer-slot">
+			<PageFooter />
+		</div>
 	</div>
 {/if}
+
+<style>
+	.error-page {
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+	.footer-slot {
+		margin-top: auto;
+	}
+</style>

@@ -304,19 +304,65 @@ footer {
 	}
 }
 
-/* ---------- Table of contents (```toc``` blocks) ---------- */
+/* ---------- Table of contents (```toc``` blocks) ----------
+   Matches the production site: a fixed panel on the right with square
+   bullets and a "Table of Contents" heading. */
 
 .toc {
-	background-color: desaturate(darken(#e9eefc, 4%), 6%);
-	border: 1px solid desaturate(darken(#e9eefc, 10%), 20%);
-	border-radius: 4px;
-	padding: 1rem 1rem 1rem 0;
-	font-size: 0.9em;
+	font-family: 'Oswald', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	font-size: 0.95rem;
+	position: fixed;
+	width: 15rem;
+	right: 2vw;
+	top: 11rem;
+}
 
-	ul,
-	ol {
-		margin-bottom: 0;
+.toc ul {
+	list-style: square;
+	overflow-y: auto;
+	max-height: 15rem;
+	margin-bottom: 0;
+	padding-left: 1.25rem;
+}
+
+.toc ul li {
+	margin: 0;
+}
+
+.toc ul li:first-child {
+	padding-top: 0.25rem;
+}
+
+.toc ul:before {
+	content: 'Table of Contents';
+	display: block;
+	margin-bottom: 0.5rem;
+	color: #1c3b59;
+}
+
+/* On narrow layouts there is no room beside the article — fall back to an
+   inline block above the content. */
+@media (max-width: 1300px) {
+	.toc {
+		position: static;
+		width: auto;
+		margin: 1rem 0;
 	}
+
+	.toc ul {
+		max-height: none;
+	}
+}
+
+/* ---------- Rendered code blocks (shiki) ---------- */
+
+pre.shiki {
+	margin: 1.5rem 0;
+	padding: 1rem 1.25rem;
+	border-radius: 4px;
+	overflow-x: auto;
+	line-height: 1.6;
+	font-size: 0.85em;
 }
 
 /* ---------- Heading autolinks ---------- */

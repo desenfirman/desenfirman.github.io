@@ -33,7 +33,7 @@ Alasan yang selanjutnya yaitu _trend framework_ JavaScript (terutama React JS) m
 
 Ya begitulah yang ada di pikiran saya waktu akan melakukan migrasi ke GatsbyJS. Jujur, saya tidak punya latar belakang menggunakan _framework_ berjenis JavaScript (terutama ReactJS). Namun, saya mencoba untuk memahami bagaimana struktur dan teknik pengembangan web menggunakan GatsbyJS ini dengan menggunakan _template_ yang sudah ada. Pilihan jatuh di salah satu _starter_ bernama [gatsby-starter-prologue](https://github.com/anubhavsrivastava/gatsby-starter-prologue).
 
-![gatsby-starter-prologue: sangat beda sekali dengan web ini, wkwk](https://www.gatsbyjs.org/static/97a842a5083dff756f4b0f7d2bfaea2c/7b604/924eddb2c97546a79fec05bea8576b65.png)
+![gatsby-starter-prologue: sangat beda sekali dengan web ini, wkwk](https://i.imgur.com/l3qvJHG.png)
 
 Berkat template ini, saya banyak memahami istilah-istilah mulai dari _Component_, _State_, _React Lifecycle_ serta bagaimana cara mengorganisir tiap _React Component_ pada sebuah _project_. Dan mungkin inilah yang paling saya suka dari web yang berbasis ReactJS. Sebuah web dipecah menjadi beberapa komponen dan tiap komponen web memiliki direktori yang berbeda. Selain itu juga tiap komponen juga dapat langsung diaplikasikan sebuah _styling_ (contohnya di component _Sidebar_ ini misalnya). _Technically, better maintainability._
 
