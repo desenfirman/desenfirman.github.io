@@ -45,7 +45,7 @@
 	// closes (panel clears), then the interactive session runs and the
 	// contact info appears as output.
 	const terminalSteps = [
-		{ kind: 'code', text: pythonSource, charsPerTick: 4 },
+		{ kind: 'code', text: pythonSource, charsPerTick: 3 },
 		{ kind: 'out', text: ':qs\nSaved as my_information.py !\n' },
 		{ kind: 'clear' },
 		{ kind: 'cmd', prompt: '$ ', text: 'ipython' },
