@@ -129,17 +129,17 @@
 		width: 100% !important;
 		height: 4.5ex;
 		// In flow (sticky) instead of fixed, so the page content is never
-		// hidden behind the bar and it grows with the open menu.
+		// hidden behind the bar. max-height (not height) is what animates —
+		// height:auto below can't be transitioned.
 		position: sticky;
 		top: 0;
 		left: auto;
-		overflow: visible;
-		@include vendor('transition', 'height 0.5s');
+		max-height: 4.5ex;
+		overflow: hidden;
+		@include vendor('transition', 'max-height 0.5s');
 	}
 
 	.nav {
-		display: inline-block;
-
 		ul {
 			list-style: none;
 			padding-left: 0;
@@ -165,13 +165,26 @@
 
 	.header-visible {
 		#header {
-			// let the open menu grow naturally — icon-over-label tiles wrap
-			// instead of being clipped by a fixed height
+			// open menu: tiles wrap and fit the viewport; max-height grows so
+			// the open/close transition still plays
 			height: auto;
+			max-height: 70vh;
+			overflow-y: auto;
+
+			.nav {
+				display: block;
+
+				ul {
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: center;
+				}
+			}
 
 			span {
 				position: relative;
 				display: block;
+				text-align: center;
 			}
 
 			#bar-text {
