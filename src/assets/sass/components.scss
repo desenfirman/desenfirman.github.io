@@ -179,7 +179,9 @@
 				ul {
 					display: flex;
 					flex-wrap: wrap;
-					justify-content: center;
+					// fill from the top-left: menu+search lead the first row,
+					// the tiles wrap below starting from the left edge
+					justify-content: flex-start;
 				}
 			}
 
