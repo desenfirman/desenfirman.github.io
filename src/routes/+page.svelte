@@ -2,6 +2,7 @@
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
 	import Particles from '#lib/components/Particles.svelte';
 	import Typewriter from '#lib/components/Typewriter.svelte';
+	import TerminalTypewriter from '#lib/components/TerminalTypewriter.svelte';
 	import { site } from '#lib/site/config.js';
 
 	const heading = ['Hi,', { html: '<br>' }, "I'm Dese."];
@@ -23,32 +24,20 @@
 	<li>]</li>
 </ul>`;
 
-	const pythonSource =
-		'import some_db_connector as db \n\n' +
-		'class MyInformation: \n' +
-		"   conn = db.connect('SOMEHOST', 'guest', \n" +
-		"               '*******', 'SOMEDATABASE') \n" +
-		'   query = \'SELECT email, twitter, linkedin, \n' +
-		'               github FROM user_table \n' +
-		'               WHERE role="admin"\' \n\n' +
-		'   def __init__(self): \n' +
-		'      cursor = conn.cursor() \n' +
-		'      cursor.execute(query) \n' +
-		'      self.__result = cursor.fetchone() \n\n' +
-		'   def getInformation(self): \n' +
-		'      return self.__result \n\n' +
-		':qs\n' +
-		'Saved as my_information.py !';
-
-	const ipythonOut =
-		'$ ipython\n' +
-		`Python 3.x.x (default, ${new Date().toLocaleString()})\n` +
-		'IPython 7.x.x -- An enhanced Interactive Python.\n\n' +
-		'In [1]: import my_information as my_i\n' +
-		'In [2]: my_info = my_i.MyInformation()\n' +
-		'In [3]: print(my_info.getInformation())\n\n';
-
-	const codeSegments = [pythonSource, ipythonOut, { html: infoHtml }];
+	// Terminal-style intro: `$ ipython` is typed, the interpreter banner and
+	// the In [n] prompts play like a real interactive session, and the
+	// contact info appears as the program's output.
+	const terminalSteps = [
+		{ kind: 'cmd', prompt: '$ ', text: 'ipython' },
+		{
+			kind: 'out',
+			text: `Python 3.x.x (default, ${new Date().toLocaleString()})\nIPython 7.x.x -- An enhanced Interactive Python.\n\n`
+		},
+		{ kind: 'cmd', prompt: 'In [1]: ', text: 'import my_information as my_i' },
+		{ kind: 'cmd', prompt: 'In [2]: ', text: 'my_info = my_i.MyInformation()' },
+		{ kind: 'cmd', prompt: 'In [3]: ', text: 'print(my_info.getInformation())' },
+		{ kind: 'html', html: infoHtml }
+	];
 </script>
 
 <svelte:head>
@@ -66,18 +55,16 @@
 			<div class="col-lg-7 col-md-7 pt-3">
 				<div class="container-fluid">
 					<h1 class="typewriter h1-typewriter">
-						<Typewriter segments={heading} timeBeforeSwitch={600} />
+						<Typewriter segments={heading} typeSpeed={50} typeSpeedVariance={25} timeBeforeSwitch={600} />
 					</h1>
 					<h3 class="typewriter h3-typewriter">
-						<Typewriter segments={summary} repeat />
+						<Typewriter segments={summary} repeat typeSpeed={45} typeSpeedVariance={30} />
 					</h3>
 				</div>
 			</div>
 			<div class="col-lg-5 pt-3">
 				<div class="container-fluid">
-					<pre class="typewriter pre-typewriter">
-						<Typewriter segments={codeSegments} shouldReplace typeSpeed={1} typeSpeedVariance={10} timeBeforeSwitch={300} charsPerTick={12} />
-					</pre>
+					<TerminalTypewriter steps={terminalSteps} />
 				</div>
 			</div>
 		</div>
