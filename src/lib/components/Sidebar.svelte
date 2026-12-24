@@ -5,6 +5,14 @@
 
 	let headerOpen = $state(false);
 
+	// The old site remounted the sidebar on every page, so the menu always
+	// closed when navigating. The layout persists here, so close it on
+	// route change instead.
+	$effect(() => {
+		void page.url.pathname;
+		headerOpen = false;
+	});
+
 	const isActive = (path) => (path === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(path));
 </script>
 
