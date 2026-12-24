@@ -241,7 +241,7 @@ hr {
 	height: 8ex;
 	background-image: url('../img/divider.png');
 	background-repeat: no-repeat;
-	background-position: center;
+	background-position: 50%;
 	background-size: 8rem auto;
 }
 
@@ -406,4 +406,19 @@ pre.shiki {
 	padding-left: 1rem;
 	color: #a0aec0;
 	text-decoration: none;
+	visibility: hidden;
+}
+
+// '#' appears only when the heading is hovered or tapped (and headings
+// never slide under the sticky top bar when jumping to an anchor)
+@each $tag in h1, h2, h3, h4, h5, h6 {
+	#{$tag} {
+		scroll-margin-top: 5rem;
+
+		&:hover .heading-anchor,
+		&:active .heading-anchor,
+		&:focus-visible .heading-anchor {
+			visibility: visible;
+		}
+	}
 }

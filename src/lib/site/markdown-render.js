@@ -36,8 +36,11 @@ async function getProcessor() {
           // images alone in a paragraph become Bootstrap figure/figcaption
           .use(rehypeFigureCaption)
           .use(rehypeSlug)
+          // heading anchors: '#' before the text (like the old
+          // gatsby-remark-autolink-headers), hidden until the heading is
+          // hovered/tapped — see .heading-anchor in components.scss
           .use(rehypeAutolinkHeadings, {
-            behavior: 'append',
+            behavior: 'prepend',
             content: {
               type: 'element',
               tagName: 'span',
