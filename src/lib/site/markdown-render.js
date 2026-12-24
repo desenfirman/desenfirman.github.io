@@ -45,8 +45,9 @@ async function getProcessor() {
               children: [{ type: 'text', value: '#' }],
             },
           })
-          // code blocks: shiki, light theme to match the Prologue template
-          .use(rehypeShiki, { theme: 'github-light' })
+          // code blocks: shiki with the VS Code Dark+ palette, like the old
+          // dark prism blocks on the production site
+          .use(rehypeShiki, { theme: 'dark-plus' })
           // raw html nodes (the toc nav, readme badges) must be emitted
           // literally, not escaped as text
           .use(rehypeStringify, { allowDangerousHtml: true })

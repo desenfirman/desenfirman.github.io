@@ -96,6 +96,13 @@
 		position: relative;
 		min-height: 100vh;
 		background-color: #1c3b59;
-		z-index: -2;
+		/* NOTE: no negative z-index here — it would paint the whole panel
+		   behind .main-body, which then swallows every click (the contact
+		   links became unclickable). The canvas stays behind the content via
+		   z-index below instead. */
+	}
+	.home-bg :global(.container) {
+		position: relative;
+		z-index: 1;
 	}
 </style>
