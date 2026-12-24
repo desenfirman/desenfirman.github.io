@@ -24,10 +24,28 @@
 	<li>]</li>
 </ul>`;
 
-	// Terminal-style intro: `$ ipython` is typed, the interpreter banner and
-	// the In [n] prompts play like a real interactive session, and the
-	// contact info appears as the program's output.
+	// The my_information.py source, typed like a fast typist before the
+	// interpreter session plays.
+	const pythonSource =
+		'import some_db_connector as db \n\n' +
+		'class MyInformation: \n' +
+		"   conn = db.connect('SOMEHOST', 'guest', \n" +
+		"               '*******', 'SOMEDATABASE') \n" +
+		'   query = \'SELECT email, twitter, linkedin, \n' +
+		'               github FROM user_table \n' +
+		'               WHERE role="admin"\' \n\n' +
+		'   def __init__(self): \n' +
+		'      cursor = conn.cursor() \n' +
+		'      cursor.execute(query) \n' +
+		'      self.__result = cursor.fetchone() \n\n' +
+		'   def getInformation(self): \n' +
+		'      return self.__result \n\n';
+
+	// Terminal-style intro: the source file is typed, saved with :qs, then
+	// the interactive session runs and the contact info appears as output.
 	const terminalSteps = [
+		{ kind: 'code', text: pythonSource, charsPerTick: 4 },
+		{ kind: 'out', text: ':qs\nSaved as my_information.py !\n\n' },
 		{ kind: 'cmd', prompt: '$ ', text: 'ipython' },
 		{
 			kind: 'out',

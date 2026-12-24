@@ -5,14 +5,17 @@
 	 * Terminal-style animation for the home page code panel.
 	 *
 	 * Steps play in order:
-	 *  - `cmd`: the prompt appears instantly, the command is typed like a fast
-	 *    typist (one character per frame, human-ish jitter)
+	 *  - `code`: a multi-line source block typed like a fast typist
+	 *    (several characters per frame via `charsPerTick`)
+	 *  - `cmd`: the prompt appears instantly, the command is typed one
+	 *    character per frame with human-ish jitter
 	 *  - `out`: program output, appears in one go after a short pause
 	 *  - `html`: final output rendered as trusted HTML (the contact block)
 	 *
 	 * @type {{
 	 *   steps: (
-	 *     | { kind: 'cmd', prompt: string, text: string }
+	 *     | { kind: 'code', text: string, charsPerTick?: number }
+	 *     | { kind: 'cmd', prompt: string, text: string, charsPerTick?: number }
 	 *     | { kind: 'out', text: string }
 	 *     | { kind: 'html', html: string }
 	 *   )[],
@@ -49,14 +52,16 @@
 		for (;;) {
 			if (cancelled || index >= steps.length) return;
 			const step = steps[index];
+			const perTick = step.charsPerTick ?? 1;
 
-			if (step.kind === 'cmd') {
-				currentPrompt = step.prompt;
+			if (step.kind === 'cmd' || step.kind === 'code') {
+				currentPrompt = step.kind === 'cmd' ? step.prompt : '';
 				current = '';
-				for (let i = 1; i <= step.text.length; i++) {
+				for (let i = perTick; i <= step.text.length + perTick; i += perTick) {
 					await tick(typeSpeed + typeSpeedVariance * Math.random());
 					if (cancelled) return;
-					current = step.text.slice(0, i);
+					current = step.text.slice(0, Math.min(i, step.text.length));
+					if (current.length >= step.text.length) break;
 				}
 				await timer(pause);
 				if (cancelled) return;
@@ -83,7 +88,7 @@
 	});
 </script>
 
-<pre class="typewriter pre-typewriter">{#each done as step, i (i)}{#if step.kind === 'cmd'}<span class="term-prompt">{step.prompt}</span>{step.text + '\n'}{:else if step.kind === 'out'}{step.text}{:else}{@html step.html}{/if}{/each}<span class="term-prompt">{currentPrompt}</span>{current}</pre>
+<pre class="typewriter pre-typewriter">{#each done as step, i (i)}{#if step.kind === 'cmd'}<span class="term-prompt">{step.prompt}</span>{step.text + '\n'}{:else if step.kind === 'code'}{step.text + '\n'}{:else if step.kind === 'out'}{step.text}{:else}{@html step.html}{/if}{/each}<span class="term-prompt">{currentPrompt}</span>{current}</pre>
 
 <style>
 	.term-prompt {
