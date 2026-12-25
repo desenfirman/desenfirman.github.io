@@ -408,6 +408,23 @@ pre.shiki {
 	font-size: 0.85em;
 }
 
+/* ---------- Long URLs / unbroken strings ---------- */
+// Production only wrapped `.text-body p`, so bare URLs inside list items
+// (e.g. /about/ credits) overflowed narrow screens and caused horizontal
+// scrolling. Both properties inherit, so wrapping .text-body covers li,
+// strong, a, blockquote and headings too; code blocks still scroll.
+.text-body {
+	overflow-wrap: anywhere;
+	word-break: break-word;
+
+	pre,
+	pre code {
+		overflow-wrap: normal;
+		word-break: normal;
+		overflow-x: auto;
+	}
+}
+
 /* ---------- Heading autolinks ---------- */
 
 .heading-anchor {
