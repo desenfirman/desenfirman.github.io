@@ -2,6 +2,8 @@
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
 	import Fuse from 'fuse.js';
 
+	import { postUrl } from '#lib/site/utils.js';
+
 	let { data } = $props();
 
 	/** Client-side fuzzy search over the build-time post index.
@@ -33,7 +35,7 @@
 		<ul class="search-results">
 			{#each results as post (post.slug)}
 				<li>
-					<a href={`/blog/${post.slug}/`}>{post.title}</a>
+					<a href={postUrl(post.slug)}>{post.title}</a>
 					<span class="text-muted">{post.readingTime}</span>
 				</li>
 			{:else}
@@ -45,8 +47,8 @@
 	<div class="container-fluid" style="margin-bottom: 12em">
 		<br />
 		<h3>Or Browse by Tag</h3>
-		{#each data.tagGroups as group (group.kebab)}
-			<a class="badge badge-secondary" href={`/blog/tags/${group.kebab}/`}>
+		{#each data.tagGroups as group (group.slug)}
+			<a class="badge badge-secondary" href={`/blog/tags/${group.slug}/`}>
 				{group.tag}
 				<span class="badge badge-light">{group.count}</span>
 			</a>

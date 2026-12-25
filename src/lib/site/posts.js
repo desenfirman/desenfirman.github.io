@@ -1,8 +1,8 @@
 import {
   excerptFrom,
-  kebabCase,
   readingMinutes,
   slugFromFilename,
+  tagSlug,
 } from './utils.js';
 
 /**
@@ -79,7 +79,7 @@ function stripQuotes(value) {
   return value;
 }
 
-/** @typedef {{ slug: string, file: string, title: string, date: string, tags: string[], tagKebabs: string[], readingTime: string, excerpt: string, minutes: number, content: string }} Post */
+/** @typedef {{ slug: string, file: string, title: string, date: string, tags: string[], tagSlugs: string[], readingTime: string, excerpt: string, minutes: number, content: string }} Post */
 
 /** @type {Post[]} */
 export const posts = filenames
@@ -96,7 +96,7 @@ export const posts = filenames
       title: String(data.title ?? slug),
       date: new Date(data.date ?? 0).toISOString(),
       tags,
-      tagKebabs: tags.map(kebabCase),
+      tagSlugs: tags.map(tagSlug),
       minutes,
       readingTime: minutes === 1 ? '1 min read' : `${minutes} min read`,
       excerpt: excerptFrom(content),
@@ -114,17 +114,49 @@ export function getPost(slug) {
   return bySlug.get(slug);
 }
 
-/** @type {{ tag: string, kebab: string, count: number }[]} */
+/** @type {{ tag: string, slug: string, count: number }[]} */
 export const tagGroups = Object.entries(
   posts.reduce((acc, post) => {
     for (const tag of post.tags) acc[tag] = (acc[tag] ?? 0) + 1;
     return acc;
   }, /** @type {Record<string, number>} */ ({}))
 )
-  .map(([tag, count]) => ({ tag, count, kebab: kebabCase(tag) }))
+  .map(([tag, count]) => ({ tag, count, slug: tagSlug(tag) }))
   .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 
-/** @param {string} kebab @returns {Post[]} */
-export function postsByTag(kebab) {
-  return posts.filter((p) => p.tagKebabs.includes(kebab));
+/** @param {string} slug tag slug @returns {Post[]} */
+export function postsByTag(slug) {
+  return posts.filter((p) => p.tagSlugs.includes(slug));
+}
+
+/**
+ * Blog list pagination — the old Gatsby site showed 2 posts per page
+ * (`/blog/`, `/blog/2/`, …).
+ */
+export const POSTS_PER_PAGE = 2;
+
+/** @returns {number} number of blog list pages (page 1 = `/blog/`) */
+export function blogPageCount() {
+  return Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+}
+
+/** @param {number} page 1-based @returns {Post[]} */
+export function blogPagePosts(page) {
+  return posts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+}
+
+/** @param {number} count posts in a tag @returns {number} pages for that tag */
+export function tagPageCount(count) {
+  return Math.max(1, Math.ceil(count / POSTS_PER_PAGE));
+}
+
+/** Compact shape used by list pages (PostListItem / search). */
+export function summarize(post) {
+  return {
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    readingTime: post.readingTime,
+    excerpt: post.excerpt,
+  };
 }

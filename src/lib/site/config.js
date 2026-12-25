@@ -11,7 +11,7 @@ export const site = {
   description:
     'Backend developer with an AI/ML background — writes about Linux tooling, machine learning and web development.',
   url: 'https://desenfirman.github.io',
-  image: '/assets/images/dese-firmansyah.jpg',
+  image: '/assets/images/banner.jpg',
   twitterUsername: '@desenfirman',
   defaultKeywords:
     'desenfirman, backend developer, data engineer, machine learning, python',

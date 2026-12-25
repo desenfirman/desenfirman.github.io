@@ -44,7 +44,7 @@ async function getProcessor() {
             content: {
               type: 'element',
               tagName: 'span',
-              properties: { className: ['heading-anchor'] },
+              properties: { className: ['heading-anchor'], 'aria-hidden': 'true' },
               children: [{ type: 'text', value: '#' }],
             },
           })

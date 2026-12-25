@@ -2,6 +2,7 @@
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
 	import PostListItem from '#lib/components/PostListItem.svelte';
 	import HLine from '#lib/components/HLine.svelte';
+	import Pager from '#lib/components/Pager.svelte';
 
 	let { data } = $props();
 </script>
@@ -18,4 +19,5 @@
 		<PostListItem {post} />
 	{/each}
 	<HLine />
+	<Pager page={data.page} totalPages={data.totalPages} basePath={`/blog/tags/${data.slug}`} />
 </ContentLayout>

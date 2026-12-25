@@ -3,24 +3,32 @@
  * `src/components/utils` usage).
  */
 
-/** @param {string} value @returns {string} lodash-style kebab case */
-export function kebabCase(value) {
-  return value
-    .trim()
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[\s_]+/g, '-')
-    .replace(/[^a-z0-9-]/gi, '')
-    .toLowerCase();
+/** @param {string} filename "2020-08-07-Kesan Pertama-i3.md" → "2020-08-07-Kesan Pertama-i3"
+ * Case and spaces are preserved so URLs stay verbatim what the old Gatsby
+ * site published (e.g. `/blog/2019-12-27-Birthday%20Reflection/`). */
+export function slugFromFilename(filename) {
+  return filename.replace(/\.md$/, '');
 }
 
-/** @param {string} filename "2020-08-07-Kesan Pertama-i3.md" → "2020-08-07-kesan-pertama-i3" */
-export function slugFromFilename(filename) {
-  return filename
-    .replace(/\.md$/, '')
+/** @param {string} slug %-encoded URL path of a post (spaces → %20 etc.) */
+export function postUrl(slug) {
+  return `/blog/${encodeURIComponent(slug)}/`;
+}
+
+/**
+ * Tag slug matching the old Gatsby `slugify` behaviour: lowercase,
+ * spaces → `-`, and a `-` between a letter and a digit ("i3" → "i-3").
+ * @param {string} value
+ */
+export function tagSlug(value) {
+  return value
+    .trim()
     .toLowerCase()
-    .replace(/\s+/g, '-')
+    .replace(/([a-z])(\d)/g, '$1-$2')
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
     .replace(/-+/g, '-')
-    .replace(/[^a-z0-9-]/g, '');
+    .replace(/^-|-$/g, '');
 }
 
 /** @param {string | Date} value "07 August 2020" style, en-GB */
@@ -46,14 +54,12 @@ export function toLocalTime(utcTimestamp) {
   });
 }
 
-/** @param {string} markdown raw markdown body (frontmatter already removed) */
+/** @param {string} markdown raw markdown body (frontmatter already removed)
+ * Parity with the old `gatsby-remark-reading-time`: every whitespace-separated
+ * token counts (code blocks included), 200 words per minute, rounded up. */
 export function readingMinutes(markdown) {
-  const words = markdown
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`[^`]*`/g, ' ')
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
+  const words = markdown.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
 }
 
 /** @param {string} text */
