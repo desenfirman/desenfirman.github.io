@@ -28,7 +28,7 @@
   "homepage": "https://github.com/desenfirman/desenfirman.github.io#readme",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node scripts/sitemap.mjs",
+    "build": "node scripts/sitemap.mjs && vite build",
     "preview": "vite preview",
     "format": "prettier --write src \"*.js\" \"*.json\" \"*.md\" scripts .github --ignore-path .prettierignore",
     "check": "echo 'no linter configured yet'"

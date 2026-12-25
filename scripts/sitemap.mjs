@@ -3,12 +3,12 @@ import path from 'node:path';
 import process from 'node:process';
 
 /**
- * Generates sitemap.xml into the adapter-static output directory (`build/`)
- * after `vite build` has produced it.
+ * Generates sitemap.xml into `static/` BEFORE `vite build`, so the adapter
+ * copies it into the output verbatim (and `vite preview` serves it).
  */
 
 const SITE_URL = 'https://desenfirman.github.io';
-const BUILD_DIR = 'build';
+const OUT_DIR = 'static';
 const BLOG_DIR = 'src/content/blog';
 
 /** @type {Record<string, {priority: string, changefreq: string}>} */
@@ -74,6 +74,6 @@ ${urls
 </urlset>
 `;
 
-fs.mkdirSync(BUILD_DIR, { recursive: true });
-fs.writeFileSync(path.join(BUILD_DIR, 'sitemap.xml'), xml);
-console.log(`sitemap.xml written with ${urls.length} URLs`);
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'), xml);
+console.log(`static/sitemap.xml written with ${urls.length} URLs`);
