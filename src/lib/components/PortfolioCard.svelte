@@ -20,7 +20,7 @@
 		<img class="card-img-top" src={thumbnailUrl || 'https://placehold.co/640x320'} alt={name} />
 		<div class="card-body">
 			<h5 class="card-title">{name}</h5>
-			<h6 class="card-subtitle mb-2 text-muted">Last commit: {lastUpdate}</h6>
+			<h6 class="card-subtitle mb-2 text-muted">Last commit: {toLocalTime(lastUpdate)}</h6>
 			<p class="card-text" style="min-height: 7rem">
 				{text.length <= LIMIT ? text : text.substring(0, LIMIT) + '…'}
 			</p>
