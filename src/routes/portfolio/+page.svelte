@@ -28,6 +28,7 @@
 </svelte:head>
 
 <ContentLayout breadcrumbItems={[{ link: '/portfolio', name: 'Portfolio' }]}>
+	<div class="container">
 	<div class="d-flex flex-wrap">
 		{#if visibleRepos.length > 0}
 			{#each visibleRepos as repo (repo.name)}
@@ -70,6 +71,7 @@
 		</li>
 	</ul>
 	<HLine />
+	</div>
 </ContentLayout>
 
 <style>

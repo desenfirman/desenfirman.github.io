@@ -8,7 +8,8 @@
 </script>
 
 <nav id="breadcrumb-nav" class="container" aria-label="breadcrumb">
-	<div class="d-flex justify-content-end">
+	<div class="row">
+		<div class="d-flex justify-content-end">
 		<ol class="breadcrumb">
 			<li class="breadcrumb-item"><a href="/">Home</a></li>
 			{#each items as item, i (item.link)}
@@ -17,6 +18,7 @@
 				</li>
 			{/each}
 		</ol>
+		</div>
 	</div>
 	<HLine wLove />
 </nav>

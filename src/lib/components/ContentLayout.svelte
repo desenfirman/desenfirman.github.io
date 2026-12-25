@@ -12,7 +12,7 @@
 <div class="container">
 	<div class="row">
 		<div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
-			<div class="container-fluid">
+			<div class="container">
 				{#if breadcrumbItems.length}
 					<Breadcrumb items={breadcrumbItems} />
 				{/if}

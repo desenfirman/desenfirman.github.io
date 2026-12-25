@@ -13,10 +13,12 @@
 </svelte:head>
 
 <ContentLayout breadcrumbItems={[{ link: '/blog', name: 'Blog' }]}>
-	<h5>List of posts by tag: {data.tag}</h5>
-	<HLine />
-	{#each data.posts as post (post.slug)}
-		<PostListItem {post} />
-	{/each}
-	<Pager page={data.page} totalPages={data.totalPages} basePath={`/blog/tags/${data.slug}`} />
+	<div class="container">
+		<h5>List of posts by tag: {data.tag}</h5>
+		<HLine />
+		{#each data.posts as post (post.slug)}
+			<PostListItem {post} />
+		{/each}
+		<Pager page={data.page} totalPages={data.totalPages} basePath={`/blog/tags/${data.slug}`} />
+	</div>
 </ContentLayout>
