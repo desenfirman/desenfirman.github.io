@@ -139,6 +139,14 @@
 		@include vendor('transition', 'max-height 0.6s ease');
 	}
 
+	// Production's mobile header is fixed (out of flow), while ours is sticky
+	// (in flow) to keep clicks working — so the 3.75em top margin from
+	// main.scss would double the gap above the breadcrumb. Bring it back to
+	// the base 0.75em to match production spacing.
+	#breadcrumb-nav {
+		margin-top: 0.75em;
+	}
+
 	// Both navs side by side in the collapsed bar: menu+search, then the
 	// five page icons — all in one row.
 	.nav {

@@ -15,8 +15,8 @@
 	const text = $derived(description ?? 'No description available');
 </script>
 
-<div class="col-xl-6 col-lg-6 col-md-6">
-	<div class="card h-100" style="margin-bottom: 1.75rem">
+<div class="col-xl-6 col-lg-6 col-md-6" style="margin-bottom: 1.75rem">
+	<div class="card h-100">
 		<img class="card-img-top" src={thumbnailUrl || 'https://placehold.co/640x320'} alt={name} />
 		<div class="card-body">
 			<h5 class="card-title">{name}</h5>

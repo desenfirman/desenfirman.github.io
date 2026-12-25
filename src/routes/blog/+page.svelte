@@ -16,6 +16,5 @@
 	{#each data.posts as post (post.slug)}
 		<PostListItem {post} />
 	{/each}
-	<HLine />
 	<Pager page={data.page} totalPages={data.totalPages} basePath="/blog" />
 </ContentLayout>
