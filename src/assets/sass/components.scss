@@ -345,6 +345,15 @@ footer {
 		border: none !important;
 		background-color: transparent !important;
 	}
+
+	td:first-child {
+		white-space: nowrap;
+		padding-right: 0.75rem;
+	}
+
+	td:nth-child(2) {
+		padding-right: 0.75rem;
+	}
 }
 
 /* ---------- Table of contents (```toc``` blocks) ----------
@@ -410,12 +419,16 @@ pre.shiki {
 
 /* ---------- Long URLs / unbroken strings (site-wide) ---------- */
 // Bare URLs and very long unbroken tokens appear in markdown lists, card
-// titles/descriptions, search results, etc. Set the inherited wrap rules on
-// body so every page fits narrow screens without horizontal scrolling;
-// code blocks keep horizontal scrolling and never wrap.
+// titles/descriptions, search results, etc. `break-word` lets them wrap on
+// narrow screens without changing min-content sizing (unlike `anywhere` /
+// `word-break: break-word`, which collapse table label columns to 1 char).
 body {
-	overflow-wrap: anywhere;
-	word-break: break-word;
+	overflow-wrap: break-word;
+}
+
+table {
+	overflow-wrap: break-word;
+	word-break: normal;
 }
 
 pre,
