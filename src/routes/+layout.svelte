@@ -2,6 +2,8 @@
 	import '../assets/sass/main.scss';
 	import '../assets/sass/components.scss';
 
+	import { browser } from '$app/environment';
+	import { afterNavigate } from '$app/navigation';
 	import Sidebar from '#lib/components/Sidebar.svelte';
 	import { site, ga4MeasurementId } from '#lib/site/config.js';
 
@@ -20,7 +22,17 @@
 	const ga4Snippet = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', '${ga4MeasurementId}');`;
+gtag('config', '${ga4MeasurementId}', { send_page_view: false });`;
+
+	// Client-side route changes don't reload gtag.js, so send a page_view
+	// after every navigation (including initial load, where from === null).
+	afterNavigate(() => {
+		if (!browser || !ga4MeasurementId) return;
+		/** @type {any} */ (window).gtag?.('event', 'page_view', {
+			page_path: window.location.pathname + window.location.search,
+			page_title: document.title,
+		});
+	});
 </script>
 
 <svelte:head>
