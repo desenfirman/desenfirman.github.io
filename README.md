@@ -52,11 +52,13 @@ src/
 
 ## Migration notes (Gatsby 2 → SvelteKit)
 
-- Post slugs are now normalised (lowercase, hyphenated): `2019-12-27-Birthday Reflection/` → `/blog/2019-12-27-birthday-reflection/`. Old URLs fall through to the 404 page via the SPA fallback.
-- The portfolio detail route moved from `/portfolio/r?name=<repo>` (query param, client-side) to `/portfolio/<repo>` (prerendered).
+Full rationale, decisions and commit record: [ADR 0001](docs/adr/0001-sveltekit-migration-and-production-parity.md).
+
+- Post slugs preserve the original case and spaces (e.g. `/blog/2019-12-27-Birthday%20Reflection/`), so production URLs still resolve.
+- The portfolio detail route moved from `/portfolio/r?name=<repo>` (query param, client-side) to `/portfolio/<repo>` (prerendered); the old URL forwards via a client-side redirect shim. Portfolio list pages use `/portfolio/?p=<n>` (4 repos/page).
+- Blog and tag pagination match production: 2 posts/page (`/blog/2/`, `/blog/tags/<tag>/2/`), with `i3` → `i-3` tag slug.
 - Algolia search replaced with client-side fuse.js; `gatsby-plugin-offline`, the dead Universal Analytics property and `.travis.yml` (a leftover from the Jekyll era) were removed.
 - GA4 is wired but disabled until a measurement id is provided.
-- Blog pagination (2 posts per page) was dropped — with the current post count a single list page is enough.
 
 ## Content plan
 
