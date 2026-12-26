@@ -97,7 +97,7 @@ pager was added (production had orphaned page-2 URLs with no navigation UI).
   at `/assets/images/banner.jpg` (the old `/assets/images/dese-firmansyah.jpg` 404'd on
   production too). `robots.txt` links `sitemap.xml`.
 - Algolia → client-side `fuse.js`; axios → build-time fetch.
-- Dead UA GA removed; GA4 **active** with its measurement id set in `config.js` (overridable via `VITE_GA4_ID`), `send_page_view: false` on `gtag('config', …)` and manual `page_view` on `afterNavigate` for SPA routes.
+- Dead UA GA removed; GA4 **active** with its measurement id set in `config.js` (overridable via `VITE_GA4_ID`). See [ADR 0002](0002-ga4-direct-instead-of-gtm.md) for the direct-`gtag.js` vs GTM decision and SPA `page_view` handling.
 - Removed `gatsby-plugin-offline` (no service worker) and `.travis.yml`.
 - Restored `favicon-32x32.png`, 8 `icons/icon-*.png`, and `manifest.webmanifest` from
   `master`.
@@ -150,6 +150,7 @@ chrome with a sticky footer — **explicitly approved by the owner** ("sesuaikan
 | UI review fixes | `c5eef8c`, `04c752a` (home clickability, TOC truncation, VS Code Dark+), `bb92a70`, `cd446e1`, `1df32dc`, `5be20b0`, `da775eb` (mobile header/menu fit, animation, one-flow wrap), `b55886f`, `bd43ad0`, `93e6399` (heading `#` anchors + separator CSS), `747f1af` (sitemap into `static/`) |
 | URL/SEO parity | `af49539` (case/space slugs, pagination, tag `i-3`, portfolio shim, reading time, favicon/manifest, og:image, aria-hidden), `5fd5e03` (prod pager, portfolio `?p=`, card gap, mobile margin), `f73f0ac` (`<Container>` wrappers → full-width hatch lines & padding), `f55d90a` (breadcrumb right-align, `Last commit` format) |
 | Wrap/title/cache hardening | `40d2f13`, `892919b` (site-wide long-token wrapping), `b9be3ca` (avoid table column collapse), `2901d2f` (GitHub cache fallback on 403/429), `dc334a5` (`titleTemplate` browser-tab titles) |
+| Docs & analytics | `4c1d02f` (ADR 0001 + README), `457dd6f` (GA4 SPA `page_view`), `76b43a5` (activate GA4 id, browser-side bootstrap, ADR/README update), ADR 0002 |
 
 Verification: `npm run build` (Node 22 via `/tmp/opencode/node/node-v22.20.0-linux-arm64/bin`),
 `curl` smoke checks on all production URLs, headless Firefox screenshot/band comparison
