@@ -97,7 +97,7 @@ pager was added (production had orphaned page-2 URLs with no navigation UI).
   at `/assets/images/banner.jpg` (the old `/assets/images/dese-firmansyah.jpg` 404'd on
   production too). `robots.txt` links `sitemap.xml`.
 - Algolia → client-side `fuse.js`; axios → build-time fetch.
-- Dead UA GA removed; GA4 wired but dormant until `VITE_GA4_ID` is set.
+- Dead UA GA removed; GA4 **active** with its measurement id set in `config.js` (overridable via `VITE_GA4_ID`), `send_page_view: false` on `gtag('config', …)` and manual `page_view` on `afterNavigate` for SPA routes.
 - Removed `gatsby-plugin-offline` (no service worker) and `.travis.yml`.
 - Restored `favicon-32x32.png`, 8 `icons/icon-*.png`, and `manifest.webmanifest` from
   `master`.
@@ -123,7 +123,8 @@ chrome with a sticky footer — **explicitly approved by the owner** ("sesuaikan
 ### Negative / trade-offs
 
 - Portfolio data is a **build-time snapshot** — requires a rebuild to reflect new repos.
-- No offline service worker; GA4 not active yet.
+- No offline service worker.
+- The GA4 measurement id is baked into the static client bundle (it is a public identifier, not a credential); `VITE_GA4_ID` in CI can override the default.
 - Home tab title duplicates the site name (`… · Dese Narfa Firmansyah`), matching
   production's react-helmet behaviour verbatim.
 - `/search/` and 404 have descriptive titles with the suffix (production's were empty).

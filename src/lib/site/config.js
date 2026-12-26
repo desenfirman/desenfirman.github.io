@@ -29,10 +29,10 @@ export const site = {
  *
  * The old site still pointed at a dead Universal Analytics property
  * (UA-128555718-2), so tracking silently stopped in mid-2023.
- * Set the GA4 id here (or via VITE_GA4_ID in .env) once available —
- * while it is empty no analytics script is injected at all.
+ * Set as a default here (overridable via VITE_GA4_ID in .env / CI);
+ * while empty no analytics script is injected at all.
  */
-export const ga4MeasurementId = import.meta.env.VITE_GA4_ID ?? '';
+export const ga4MeasurementId = import.meta.env.VITE_GA4_ID ?? 'G-WZWJY38QC7';
 
 export const github = {
   user: 'desenfirman',

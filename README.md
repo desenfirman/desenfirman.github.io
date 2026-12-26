@@ -58,7 +58,7 @@ Full rationale, decisions and commit record: [ADR 0001](docs/adr/0001-sveltekit-
 - The portfolio detail route moved from `/portfolio/r?name=<repo>` (query param, client-side) to `/portfolio/<repo>` (prerendered); the old URL forwards via a client-side redirect shim. Portfolio list pages use `/portfolio/?p=<n>` (4 repos/page).
 - Blog and tag pagination match production: 2 posts/page (`/blog/2/`, `/blog/tags/<tag>/2/`), with `i3` → `i-3` tag slug.
 - Algolia search replaced with client-side fuse.js; `gatsby-plugin-offline`, the dead Universal Analytics property and `.travis.yml` (a leftover from the Jekyll era) were removed.
-- GA4 is wired but disabled until a measurement id is provided.
+- GA4 is active using the measurement id default in `src/lib/site/config.js` (overridable via `VITE_GA4_ID`); client-side route changes send `page_view` via `afterNavigate`.
 
 ## Content plan
 
