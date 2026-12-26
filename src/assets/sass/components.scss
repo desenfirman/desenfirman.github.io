@@ -1,0 +1,468 @@
+// Global styles for page components — carried over from the old site's
+// per-component .scss files (Sidebar, HLine, Typewriter, PageFooter, portfolio
+// detail). They were unscoped global CSS there, so they stay global here,
+// merged into one stylesheet loaded by the root layout.
+//
+// NOTE: the old files registered their own breakpoint sets (narrower than
+// main.scss). The registrations below only affect the rules in this file.
+
+@import './libs/vendor';
+@import './libs/vars';
+@import './libs/functions';
+@import './libs/mixins';
+@import './libs/breakpoints';
+
+@include breakpoints(
+	(
+		wide: (
+			961px,
+			1880px
+		),
+		normal: (
+			961px,
+			1620px
+		),
+		narrow: (
+			961px,
+			1320px
+		),
+		narrower: (
+			737px,
+			960px
+		),
+		mobile: (
+			null,
+			736px
+		)
+	)
+);
+
+/* ---------- Sidebar ---------- */
+
+.header-visible {
+	#header {
+		width: 25ex;
+		span {
+			display: inline-block;
+			position: absolute;
+			height: 100%;
+			width: 77.75%;
+			text-align: right;
+			font-size: 0.8em;
+			margin-top: 0.2em;
+		}
+	}
+}
+
+#header {
+	@include vendor('display', 'flex');
+	@include vendor('flex-direction', 'column');
+	@include vendor('justify-content', 'space-between');
+	background: #d1dcf5 url('../images/overlay.png');
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	font-size: 1.5rem;
+	height: 100%;
+	left: 0;
+	overflow-y: auto;
+	overflow: hidden;
+	position: fixed;
+	top: 0;
+	width: 4.5ex;
+	z-index: 100;
+	@include vendor('transition', 'cubic-bezier(.19,1,.22,1) 0.75s');
+
+	span {
+		@include vendor('transition', 'cubic-bezier(.19,1,.22,1) 0.75s');
+		display: none;
+	}
+
+	.nav {
+		font-family: 'Oswald';
+
+		ul {
+			list-style: none;
+			padding-left: 0;
+			margin-bottom: 0;
+
+			li {
+				padding: 0 0 0 0;
+
+				a {
+					font-size: 0.8em;
+					display: block;
+					padding: 0.75em 0.75em 0.75em 0.75em;
+					color: darken(#1c3b59, 2%);
+					text-decoration: none;
+					outline: 0;
+					border: 0;
+					@include vendor('transition', 'none');
+					width: 100%;
+
+					&.active {
+						box-shadow: inset 0 0 0.25em 0 rgba(0, 0, 0, 0.125);
+						background: darken(#1c3b59, 2%);
+						color: #d1dcf5;
+					}
+				}
+			}
+		}
+
+		&:after {
+			text-transform: none;
+			text-shadow: none;
+			text-align: center;
+			color: #ebf7ff;
+			left: 46%;
+			bottom: -43px;
+			height: 16px;
+			width: 16px;
+			background: #062f4c;
+			margin: 0 auto;
+			padding: 6px;
+			border-radius: 100%;
+		}
+	}
+}
+
+@include breakpoint('<=narrower') {
+	#header {
+		width: 100% !important;
+		// In flow (sticky) instead of fixed, so the page content is never
+		// hidden behind the bar. The open/close animation runs on max-height
+		// (height:auto cannot be transitioned); the expanded value stays
+		// close to the real content height so the whole duration is visible.
+		position: sticky;
+		top: 0;
+		left: auto;
+		max-height: 4.5ex;
+		overflow: hidden;
+		@include vendor('transition', 'max-height 0.6s ease');
+	}
+
+	// Production's mobile header is fixed (out of flow), while ours is sticky
+	// (in flow) to keep clicks working — so the 3.75em top margin from
+	// main.scss would double the gap above the breadcrumb. Bring it back to
+	// the base 0.75em to match production spacing.
+	#breadcrumb-nav {
+		margin-top: 0.75em;
+	}
+
+	// Both navs side by side in the collapsed bar: menu+search, then the
+	// five page icons — all in one row.
+	.nav {
+		display: inline-block;
+
+		ul {
+			list-style: none;
+			padding-left: 0;
+			margin-bottom: 0;
+
+			li {
+				padding: 0 0 0 0;
+				display: inline-block;
+
+				a {
+					font-size: 0.8em;
+					padding: 0.5em 0.75em 0.5em 0.75em;
+
+					&.active {
+						box-shadow: inset 0 0 0.25em 0 rgba(0, 0, 0, 0.125);
+						background: darken(#1c3b59, 2%);
+						color: #d1dcf5;
+					}
+				}
+			}
+		}
+	}
+
+	.header-visible {
+		#header {
+			// open menu: ONE continuous wrapped flow — hamburger, search, then
+			// the page icons fill the top row left to right; when a row is
+			// full they continue from the left edge below. display:contents
+			// dissolves the .top/.nav/ul wrappers so every <li> becomes a
+			// direct flex item of #header.
+			max-height: 17rem;
+			overflow-y: auto;
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-content: flex-start;
+			justify-content: flex-start;
+
+			.top,
+			.top .nav,
+			.top ul {
+				display: contents;
+			}
+
+			li a {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+			}
+
+			li span {
+				position: relative;
+				display: block;
+				width: auto;
+				text-align: center;
+			}
+
+			#bar-text {
+				display: none;
+			}
+		}
+	}
+}
+
+/* ---------- HLine ---------- */
+
+hr {
+	&.style2 {
+		height: 6px;
+		background: url('../img/hr-11.png') repeat-x 0 0;
+		border: 0;
+		text-align: center;
+		color: #1c3b59;
+	}
+
+	&.style2:after {
+		font: serif;
+		display: inline-block;
+		position: relative;
+		top: -13px;
+		padding: 0 10px;
+		background: #e9eefc;
+		color: #1c3b59;
+		font-size: 18px;
+		content: '';
+	}
+
+	&.style2.w-love:after {
+		content: '💻';
+	}
+}
+
+.style1 {
+	width: 100%;
+	height: 8ex;
+	background-image: url('../img/divider.png');
+	background-repeat: no-repeat;
+	background-position: 50%;
+	background-size: 8rem auto;
+}
+
+/* ---------- Typewriter ---------- */
+
+@import url('https://fonts.googleapis.com/css?family=Anonymous+Pro');
+
+.typewriter:after {
+	content: '|';
+	-webkit-animation: blink 500ms linear infinite alternate;
+	animation: blink 500ms linear infinite alternate;
+}
+
+.typewriter {
+	font-weight: 400;
+}
+
+@-webkit-keyframes blink {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes blink {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.h1-typewriter {
+	margin-top: 5.5em;
+	font-family: 'Anonymous Pro', 'Courier New', Courier, monospace;
+	color: #f2a30f;
+	font-size: 3em;
+}
+
+.h3-typewriter {
+	font-family: 'Anonymous Pro', 'Courier New', Courier, monospace;
+}
+
+.pre-typewriter,
+.h3-typewriter {
+	color: #e9eefc;
+	background-color: transparent;
+}
+
+.pre-typewriter {
+	font-size: 0.75rem;
+	margin-top: 0.7rem;
+}
+
+@include breakpoint('<=narrower') {
+	.h1-typewriter {
+		margin-top: 25vw;
+	}
+}
+
+/* ---------- PageFooter ---------- */
+
+footer {
+	padding: 3ex 10vw 7ex 10vw;
+	margin-top: 4ex;
+	background-color: desaturate(darken(#e9eefc, 2%), 10%);
+	color: desaturate(darken(#e9eefc, 30%), 50%);
+
+	p {
+		font-family: Arial, Helvetica, sans-serif;
+		margin: auto;
+		display: block;
+		text-align: center;
+		font-size: 0.8em;
+	}
+
+	bottom: 10em;
+}
+
+/* ---------- Portfolio detail ---------- */
+
+.detail {
+	border: none !important;
+	font-family: 'Oswald', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	margin: 0;
+
+	table,
+	tr,
+	td {
+		border: none !important;
+		background-color: transparent !important;
+	}
+
+	td:first-child {
+		white-space: nowrap;
+		padding-right: 0.75rem;
+	}
+
+	td:nth-child(2) {
+		padding-right: 0.75rem;
+	}
+}
+
+/* ---------- Table of contents (```toc``` blocks) ----------
+   Matches the production site: a fixed panel on the right with square
+   bullets and a "Table of Contents" heading. */
+
+.toc {
+	font-family: 'Oswald', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	font-size: 0.95rem;
+	position: fixed;
+	width: 15rem;
+	right: 2vw;
+	top: 11rem;
+}
+
+.toc ul {
+	list-style: square;
+	overflow-y: auto;
+	max-height: 15rem;
+	margin-bottom: 0;
+	padding-left: 1.25rem;
+}
+
+.toc ul li {
+	margin: 0;
+}
+
+.toc ul li:first-child {
+	padding-top: 0.25rem;
+}
+
+.toc ul:before {
+	content: 'Table of Contents';
+	display: block;
+	margin-bottom: 0.5rem;
+	color: #1c3b59;
+}
+
+/* On narrow layouts there is no room beside the article — fall back to an
+   inline block above the content. */
+@media (max-width: 1300px) {
+	.toc {
+		position: static;
+		width: auto;
+		margin: 1rem 0;
+	}
+
+	.toc ul {
+		max-height: none;
+	}
+}
+
+/* ---------- Rendered code blocks (shiki) ---------- */
+
+pre.shiki {
+	margin: 1.5rem 0;
+	padding: 1rem 1.25rem;
+	border-radius: 4px;
+	overflow-x: auto;
+	line-height: 1.6;
+	font-size: 0.85em;
+}
+
+/* ---------- Long URLs / unbroken strings (site-wide) ---------- */
+// Bare URLs and very long unbroken tokens appear in markdown lists, card
+// titles/descriptions, search results, etc. `break-word` lets them wrap on
+// narrow screens without changing min-content sizing (unlike `anywhere` /
+// `word-break: break-word`, which collapse table label columns to 1 char).
+body {
+	overflow-wrap: break-word;
+}
+
+table {
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+pre,
+pre code {
+	overflow-wrap: normal;
+	word-break: normal;
+	overflow-x: auto;
+	max-width: 100%;
+}
+
+/* ---------- Heading autolinks ---------- */
+
+.heading-anchor {
+	// sits in the left margin, outside the text flow — the heading text
+	// never shifts when the '#' appears
+	position: absolute;
+	right: 100%;
+	padding-right: 0.5rem;
+	color: #a0aec0;
+	text-decoration: none;
+	visibility: hidden;
+}
+
+// '#' appears only when the heading is hovered or tapped (and headings
+// never slide under the sticky top bar when jumping to an anchor)
+@each $tag in h1, h2, h3, h4, h5, h6 {
+	#{$tag} {
+		position: relative;
+		scroll-margin-top: 5rem;
+
+		&:hover .heading-anchor,
+		&:active .heading-anchor,
+		&:focus-visible .heading-anchor {
+			visibility: visible;
+		}
+	}
+}
