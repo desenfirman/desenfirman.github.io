@@ -4,6 +4,7 @@
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
 	import PortfolioCard from '#lib/components/PortfolioCard.svelte';
 	import HLine from '#lib/components/HLine.svelte';
+	import { formatTitle } from '#lib/site/config.js';
 
 	let { data } = $props();
 
@@ -23,7 +24,7 @@
 </script>
 
 <svelte:head>
-	<title>Portfolio</title>
+	<title>{formatTitle('Portfolio')}</title>
 	<meta name="description" content="Portfolio repositories of Dese Narfa Firmansyah." />
 </svelte:head>
 

@@ -2,13 +2,13 @@
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
 	import HLine from '#lib/components/HLine.svelte';
 	import Disqus from '#lib/components/Disqus.svelte';
-	import { site } from '#lib/site/config.js';
+	import { site, formatTitle } from '#lib/site/config.js';
 
 	let { data } = $props();
 </script>
 
 <svelte:head>
-	<title>{data.repo.name}</title>
+	<title>{formatTitle(data.repo.name)}</title>
 	<meta name="description" content={`README and repository details of ${data.repo.name}.`} />
 	<meta property="og:type" content="article" />
 </svelte:head>

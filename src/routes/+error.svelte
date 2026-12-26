@@ -1,7 +1,7 @@
 <script>
 	import { page } from '$app/state';
 	import PageFooter from '#lib/components/PageFooter.svelte';
-	import { site } from '#lib/site/config.js';
+	import { site, formatTitle } from '#lib/site/config.js';
 
 	// Old 404 page pulled a random meme from meme-api.herokuapp.com.
 	// That Heroku free-tier app is long gone, so the request is best-effort
@@ -23,7 +23,7 @@
 </script>
 
 <svelte:head>
-	<title>Page not found</title>
+	<title>{formatTitle('Page not found')}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
 

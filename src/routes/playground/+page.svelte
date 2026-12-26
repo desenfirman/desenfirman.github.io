@@ -1,11 +1,12 @@
 <script>
 	import ContentLayout from '#lib/components/ContentLayout.svelte';
+	import { formatTitle } from '#lib/site/config.js';
 
 	let { data } = $props();
 </script>
 
 <svelte:head>
-	<title>Playground</title>
+	<title>{formatTitle('Playground')}</title>
 	<meta name="description" content="Experiments and Google Colab notebooks." />
 </svelte:head>
 

@@ -3,7 +3,7 @@
 	import Particles from '#lib/components/Particles.svelte';
 	import Typewriter from '#lib/components/Typewriter.svelte';
 	import TerminalTypewriter from '#lib/components/TerminalTypewriter.svelte';
-	import { site } from '#lib/site/config.js';
+	import { site, formatTitle } from '#lib/site/config.js';
 
 	const heading = ['Hi,', { html: '<br>' }, "I'm Dese."];
 
@@ -61,7 +61,7 @@
 </script>
 
 <svelte:head>
-	<title>{site.title}</title>
+	<title>{formatTitle()}</title>
 	<meta name="description" content={site.description} />
 	<meta property="og:type" content="website" />
 	<meta property="og:title" content={site.title} />

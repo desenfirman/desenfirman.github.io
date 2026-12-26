@@ -5,7 +5,7 @@
  * plus a duplicate `siteUrl`, which produced broken canonical/og:url values.
  */
 export const site = {
-  title: 'Dese Narfa Firmansyah · Backend Developer & AI Enthusiast',
+  title: 'Dese Narfa Firmansyah · Back End Devs & Artificial Intelligence Enthusiast',
   shortTitle: 'Dese Narfa Firmansyah',
   titleTemplate: '%s · Dese Narfa Firmansyah',
   description:
@@ -42,3 +42,12 @@ export const github = {
 export const disqus = {
   shortname: 'desenfirman',
 };
+
+/**
+ * Browser tab title — matches the old Gatsby `SEO` component, which passed
+ * `titleTemplate: '%s · Dese Narfa Firmansyah'` to react-helmet.
+ * @param {string} [title]
+ */
+export function formatTitle(title = site.title) {
+  return site.titleTemplate.replace('%s', title);
+}

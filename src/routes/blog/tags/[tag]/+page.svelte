@@ -3,12 +3,13 @@
 	import PostListItem from '#lib/components/PostListItem.svelte';
 	import HLine from '#lib/components/HLine.svelte';
 	import Pager from '#lib/components/Pager.svelte';
+	import { formatTitle } from '#lib/site/config.js';
 
 	let { data } = $props();
 </script>
 
 <svelte:head>
-	<title>Posts tagged “{data.tag}”</title>
+	<title>{formatTitle('Blog')}</title>
 	<meta name="description" content={`Blog posts tagged ${data.tag} by Dese Narfa Firmansyah.`} />
 </svelte:head>
 

@@ -3,6 +3,7 @@
 	import Fuse from 'fuse.js';
 
 	import { postUrl } from '#lib/site/utils.js';
+	import { formatTitle } from '#lib/site/config.js';
 
 	let { data } = $props();
 
@@ -22,7 +23,7 @@
 </script>
 
 <svelte:head>
-	<title>Search</title>
+	<title>{formatTitle('Search')}</title>
 	<meta name="description" content="Search through the blog posts on this website." />
 </svelte:head>
 

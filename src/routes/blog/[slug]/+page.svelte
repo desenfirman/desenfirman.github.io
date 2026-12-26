@@ -4,14 +4,12 @@
 	import HLine from '#lib/components/HLine.svelte';
 	import Pager from '#lib/components/Pager.svelte';
 	import Disqus from '#lib/components/Disqus.svelte';
-	import { site } from '#lib/site/config.js';
+	import { site, formatTitle } from '#lib/site/config.js';
 	import { formatDate, postUrl } from '#lib/site/utils.js';
 
 	let { data } = $props();
 
-	const pageTitle = $derived(
-		data.kind === 'post' ? data.post.title : `Blog — Page ${data.page}`
-	);
+	const pageTitle = $derived(data.kind === 'post' ? data.post.title : 'Blog');
 	const description = $derived(
 		data.kind === 'post'
 			? data.post.excerpt
@@ -21,7 +19,7 @@
 </script>
 
 <svelte:head>
-	<title>{pageTitle}</title>
+	<title>{formatTitle(pageTitle)}</title>
 	<meta name="description" content={description} />
 	{#if data.kind === 'post'}
 		<meta property="og:type" content="article" />
